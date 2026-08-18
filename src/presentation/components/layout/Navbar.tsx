@@ -20,6 +20,10 @@ export const Navbar: React.FC = () => {
   const totalItems = cart.getTotalItemsCount();
   const totalAmount = cart.getTotalAmount();
 
+  const normalizedPathname = (pathname || '/')
+    .replace(/\/tuttogusto-v2/, '')
+    .replace(/\/$/, '') || '/';
+
   const navLinks = [
     { href: '/', label: 'Главная' },
     { href: '/menu', label: 'Меню и Заказ' },
@@ -45,7 +49,11 @@ export const Navbar: React.FC = () => {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-1 bg-[#F0E8DC] p-1.5 rounded-full border border-[#E4D7C5] shadow-inner">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive =
+              link.href === '/'
+                ? normalizedPathname === '/'
+                : normalizedPathname.startsWith(link.href);
+
             return (
               <Link
                 key={link.href}
@@ -141,18 +149,24 @@ export const Navbar: React.FC = () => {
             className="md:hidden bg-[#FAF7F2]/98 px-5 pt-3 pb-6 space-y-4 border-t border-[#EADBCA] shadow-2xl overflow-hidden"
           >
             <div className="space-y-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block text-base font-bold py-3 border-b border-[#EADBCA]/60 transition-colors ${
-                    pathname === link.href ? 'text-[#C3532C]' : 'text-[#261A12] hover:text-[#C3532C]'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const isActive =
+                  link.href === '/'
+                    ? normalizedPathname === '/'
+                    : normalizedPathname.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block text-base font-bold py-3 border-b border-[#EADBCA]/60 transition-colors ${
+                      isActive ? 'text-[#C3532C]' : 'text-[#261A12] hover:text-[#C3532C]'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </div>
 
             <div className="pt-2 text-xs text-[#5A4537] space-y-2.5 bg-[#FFFFFF] p-4 rounded-2xl border border-[#EADBCA] shadow-sm">

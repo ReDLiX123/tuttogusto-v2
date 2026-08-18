@@ -33,9 +33,12 @@ export const metadata: Metadata = {
   },
 };
 
+import { CategoryFilterItem } from '@/presentation/components/catalog/CategoryFilter';
+import { ProductProps } from '@/domain/entities/Product';
+
 export default async function MenuPage() {
-  let categories: any[] = [];
-  let products: any[] = [];
+  let categories: CategoryFilterItem[] = [];
+  let products: (ProductProps & { finalPrice?: number; badgeText?: string })[] = [];
 
   try {
     const domainCategories = await categoryRepo.findAll();
@@ -49,7 +52,7 @@ export default async function MenuPage() {
     }));
 
     products = domainProducts.map((p) => p.toPlainObject());
-  } catch (e) {
+  } catch {
     // Fallback dataset if database fails or is empty
     categories = STATIC_CATEGORIES;
     products = STATIC_PRODUCTS.map((p) => ({

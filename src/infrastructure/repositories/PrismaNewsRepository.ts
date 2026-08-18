@@ -3,13 +3,20 @@ import { News } from '@/domain/entities/News';
 import { prisma } from '../db/prisma';
 import { STATIC_NEWS } from '@/domain/staticData';
 
-let inMemoryNewsMap = new Map<string, News>();
-let inMemoryDeletedIds = new Set<string>();
+const inMemoryNewsMap = new Map<string, News>();
+const inMemoryDeletedIds = new Set<string>();
 
 function getNewsMap(): Map<string, News> {
   if (inMemoryNewsMap.size === 0) {
     for (const n of STATIC_NEWS) {
-      inMemoryNewsMap.set(n.id, new News(n as any));
+      inMemoryNewsMap.set(n.id, new News({
+        id: n.id,
+        title: n.title,
+        content: n.content,
+        image: n.image,
+        isPublished: n.isPublished ?? true,
+        createdAt: new Date(n.createdAt),
+      }));
     }
   }
   return inMemoryNewsMap;
@@ -69,7 +76,7 @@ export class PrismaNewsRepository implements INewsRepository {
     try {
       const raw = await prisma.news.findUnique({ where: { id } });
       return raw ? new News(raw) : null;
-    } catch (e) {
+    } catch {
       return null;
     }
   }

@@ -2,16 +2,18 @@ import { NextResponse } from 'next/server';
 import { productService } from '@/application/container';
 import { STATIC_PRODUCTS } from '@/domain/staticData';
 
-export const dynamic = 'force-dynamic';
+import { Product } from '@/domain/entities/Product';
 
-export async function GET(request: Request) {
+export const dynamic = 'force-static';
+
+export async function GET(request?: Request) {
   try {
-    const { searchParams } = new URL(request.url);
+    const searchParams = request ? new URL(request.url).searchParams : new URLSearchParams();
     const categoryId = searchParams.get('categoryId');
     const query = searchParams.get('query');
     const featured = searchParams.get('featured');
 
-    let products: any[] = [];
+    let products: Product[] = [];
     try {
       if (featured === 'true') {
         products = await productService.getFeaturedProducts();
@@ -22,7 +24,7 @@ export async function GET(request: Request) {
       } else {
         products = await productService.getAllProducts();
       }
-    } catch (e) {
+    } catch {
       products = [];
     }
 
@@ -65,7 +67,7 @@ export async function GET(request: Request) {
     }));
 
     return NextResponse.json(jsonProducts);
-  } catch (error: any) {
+  } catch {
     return NextResponse.json(STATIC_PRODUCTS);
   }
 }

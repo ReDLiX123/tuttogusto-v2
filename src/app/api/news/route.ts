@@ -3,7 +3,7 @@ import { newsService } from '@/application/container';
 import { News } from '@/domain/entities/News';
 import { STATIC_NEWS } from '@/domain/staticData';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export async function GET() {
   try {
@@ -17,7 +17,7 @@ export async function GET() {
       createdAt: n.createdAt,
     }));
     return NextResponse.json(json);
-  } catch (error: any) {
+  } catch {
     return NextResponse.json(STATIC_NEWS);
   }
 }
@@ -35,8 +35,9 @@ export async function POST(request: Request) {
     });
     const created = await newsService.createNews(news);
     return NextResponse.json({ success: true, news: created });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : 'Error creating news';
+    return NextResponse.json({ error: msg }, { status: 400 });
   }
 }
 
@@ -47,7 +48,8 @@ export async function DELETE(request: Request) {
     if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
     await newsService.deleteNews(id);
     return NextResponse.json({ success: true });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : 'Error deleting news';
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }

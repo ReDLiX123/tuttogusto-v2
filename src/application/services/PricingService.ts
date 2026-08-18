@@ -5,7 +5,7 @@ export class PricingService {
     return cart.getTotalAmount();
   }
 
-  public calculateDeliveryFee(_subtotal: number): number {
+  public calculateDeliveryFee(): number {
     return 0; // Pickup in cafe is always 100% free
   }
 
@@ -15,7 +15,7 @@ export class PricingService {
     return Math.max(0, subtotal - promoDiscount);
   }
 
-  public getFreeDeliveryRemaining(_subtotal: number): number {
+  public getFreeDeliveryRemaining(): number {
     return 0;
   }
 }

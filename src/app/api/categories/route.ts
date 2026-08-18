@@ -2,14 +2,16 @@ import { NextResponse } from 'next/server';
 import { categoryRepo } from '@/application/container';
 import { STATIC_CATEGORIES } from '@/domain/staticData';
 
-export const dynamic = 'force-dynamic';
+import { Category } from '@/domain/entities/Category';
+
+export const dynamic = 'force-static';
 
 export async function GET() {
   try {
-    let categories: any[] = [];
+    let categories: Category[] = [];
     try {
       categories = await categoryRepo.findAll();
-    } catch (e) {
+    } catch {
       categories = [];
     }
 
@@ -24,7 +26,7 @@ export async function GET() {
       sortOrder: c.sortOrder,
     }));
     return NextResponse.json(json);
-  } catch (error: any) {
+  } catch {
     return NextResponse.json(STATIC_CATEGORIES);
   }
 }

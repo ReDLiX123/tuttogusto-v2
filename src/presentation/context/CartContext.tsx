@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { Cart } from '@/domain/entities/Cart';
-import { Product } from '@/domain/entities/Product';
+import { Product, ProductProps, ProductType } from '@/domain/entities/Product';
 import { ProductFactory } from '@/domain/entities/ProductFactory';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ShoppingBag } from 'lucide-react';
@@ -60,7 +60,21 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (Array.isArray(parsed)) {
         parsed.forEach((item) => {
           if (item?.product?.id && item.quantity > 0) {
-            const product = ProductFactory.create(item.product as any);
+            const productProps: ProductProps = {
+              id: item.product.id,
+              title: item.product.title,
+              description: item.product.description,
+              price: item.product.price,
+              image: item.product.image,
+              type: (item.product.type || 'DISH') as ProductType,
+              weightVolume: item.product.weightVolume,
+              prepTime: item.product.prepTime,
+              discount: item.product.discount,
+              isAvailable: item.product.isAvailable,
+              isFeatured: item.product.isFeatured,
+              categoryId: item.product.categoryId,
+            };
+            const product = ProductFactory.create(productProps);
             newCart.addItem(product, item.quantity);
           }
         });
@@ -73,9 +87,15 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Initial load from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
-    setCart(parseStorageCart(saved));
-    setIsInitialized(true);
+    const timer = setTimeout(() => {
+      const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (saved) {
+        setCart(parseStorageCart(saved));
+      }
+      setIsInitialized(true);
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, [parseStorageCart]);
 
   // Sync state between browser tabs using window 'storage' event listener
@@ -123,7 +143,6 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const updated = new Cart([...cart.items]);
     updated.addItem(product, safeQty);
     setCart(updated);
-    setIsDrawerOpen(true);
 
     // Trigger visual toast feedback
     setToast({
@@ -169,24 +188,24 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     >
       {children}
 
-      {/* Floating Visual Toast Notification */}
+      {/* Floating Visual Toast Notification with Italian styling */}
       <AnimatePresence>
         {toast && (
           <motion.div
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.3 }}
-            className="fixed bottom-6 right-6 z-50 bg-stone-900 border border-[#D4A373]/50 text-stone-100 px-5 py-3.5 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-3.5"
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed bottom-6 right-6 z-50 bg-white border border-[#EADBCA] text-[#261A12] px-5 py-3.5 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-3.5"
           >
-            <div className="p-2 bg-[#D4A373]/20 rounded-xl text-[#D4A373]">
+            <div className="p-2 bg-[#EFF4E8] rounded-xl text-[#526638]">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-black text-[#D4A373] flex items-center gap-1">
-                <ShoppingBag className="w-3.5 h-3.5" /> Добавлено в корзину
+              <p className="text-xs font-black text-[#C3532C] flex items-center gap-1.5">
+                <ShoppingBag className="w-3.5 h-3.5" /> Добавлено в предзаказ
               </p>
-              <p className="text-xs font-semibold text-stone-200 mt-0.5 truncate max-w-[220px]">
+              <p className="text-xs font-bold text-[#261A12] mt-0.5 truncate max-w-[220px]">
                 {toast.title}
               </p>
             </div>

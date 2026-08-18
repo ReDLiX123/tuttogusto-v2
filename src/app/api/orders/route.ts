@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { orderService, productService } from '@/application/container';
 import { Cart } from '@/domain/entities/Cart';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export async function GET() {
   try {
@@ -26,7 +26,7 @@ export async function GET() {
       })),
     }));
     return NextResponse.json(json);
-  } catch (error: any) {
+  } catch {
     return NextResponse.json([]);
   }
 }
@@ -64,7 +64,8 @@ export async function POST(request: Request) {
         status: createdOrder.status,
       },
     });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Ошибка создания заказа' }, { status: 400 });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : 'Ошибка создания заказа';
+    return NextResponse.json({ error: msg }, { status: 400 });
   }
 }

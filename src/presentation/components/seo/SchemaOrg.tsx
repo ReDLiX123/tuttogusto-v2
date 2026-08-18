@@ -1,8 +1,9 @@
-import React from 'react';
+import { ProductProps } from '@/domain/entities/Product';
+import { CategoryFilterItem } from '@/presentation/components/catalog/CategoryFilter';
 
 interface SchemaOrgProps {
-  products?: any[];
-  categories?: any[];
+  products?: (ProductProps & { finalPrice?: number })[];
+  categories?: CategoryFilterItem[];
 }
 
 export const SchemaOrg: React.FC<SchemaOrgProps> = ({ products = [] }) => {

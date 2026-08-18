@@ -5,7 +5,9 @@ export function getImageUrl(src: string): string {
   }
 
   let cleanSrc = src;
-  // Strip '/tuttogusto' prefix if already present to avoid duplication
+  if (cleanSrc.startsWith('/tuttogusto-v2/')) {
+    cleanSrc = cleanSrc.replace('/tuttogusto-v2', '');
+  }
   if (cleanSrc.startsWith('/tuttogusto/')) {
     cleanSrc = cleanSrc.replace('/tuttogusto', '');
   }
@@ -17,8 +19,8 @@ export function getImageUrl(src: string): string {
   const isGithubPages =
     typeof window !== 'undefined'
       ? window.location.hostname.includes('github.io')
-      : process.env.NODE_ENV === 'production' && !process.env.VERCEL;
+      : process.env.BUILD_TARGET === 'gh-pages';
 
-  const basePath = isGithubPages ? '/tuttogusto' : '';
+  const basePath = isGithubPages ? '/tuttogusto-v2' : '';
   return `${basePath}${cleanSrc}`;
 }

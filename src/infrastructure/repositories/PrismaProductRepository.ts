@@ -4,8 +4,8 @@ import { ProductFactory } from '@/domain/entities/ProductFactory';
 import { prisma } from '../db/prisma';
 import { STATIC_PRODUCTS } from '@/domain/staticData';
 
-let inMemoryProductsMap = new Map<string, Product>();
-let inMemoryDeletedIds = new Set<string>();
+const inMemoryProductsMap = new Map<string, Product>();
+const inMemoryDeletedIds = new Set<string>();
 
 // Initialize in-memory map with 62 static products if empty
 function getProductsMap(): Map<string, Product> {
@@ -64,7 +64,7 @@ export class PrismaProductRepository implements IProductRepository {
     try {
       const rawProduct = await prisma.product.findUnique({ where: { id } });
       return rawProduct ? ProductFactory.create(rawProduct) : null;
-    } catch (e) {
+    } catch {
       return null;
     }
   }

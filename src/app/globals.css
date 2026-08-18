@@ -1,24 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  --font-heading: var(--font-heading), serif;
-  --font-sans: var(--font-body), sans-serif;
+  --font-heading: var(--font-heading), 'Playfair Display', Georgia, serif;
+  --font-sans: var(--font-body), 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 @layer base {
   :root {
-    --bg-primary: #1F1C19;
-    --bg-surface: #2A2521;
-    --bg-card: #332E28;
-    --accent-gold: #D4A373;
-    --accent-amber: #FAEDCD;
-    --accent-warm: #E76F51;
-    --text-primary: #F5F5F4;
-    --text-secondary: #A8A29E;
+    /* Warm Italian Specialty Coffee & Bakery Light Palette */
+    --bg-primary: #FAF7F2;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #FCFAF7;
+    --bg-card-elevated: #F6F0E6;
+    
+    /* Accents */
+    --accent-terracotta: #C3532C;
+    --accent-terracotta-light: #DB6A43;
+    --accent-terracotta-dark: #A43E1B;
+    --accent-terracotta-tint: #FBECE6;
+    
+    --accent-wine: #842232;
+    --accent-wine-light: #9E2D40;
+    --accent-wine-tint: #FAECF0;
+    
+    --accent-olive: #526638;
+    --accent-olive-light: #677E46;
+    --accent-olive-tint: #EFF4E8;
+    
+    --accent-ochre: #B86F1B;
+    --accent-ochre-light: #C67D26;
+    --accent-ochre-dark: #9A5A12;
+    --accent-ochre-tint: #FDF4E7;
+    
+    --border-warm: #EADBCA;
+    --border-warm-subtle: #F0E6D8;
+    
+    /* Typography colors */
+    --text-primary: #261A12;
+    --text-secondary: #5A4537;
+    --text-muted: #847163;
   }
 
   h1, h2, h3, h4, .heading {
-    font-family: var(--font-heading), serif;
+    font-family: var(--font-heading), Georgia, serif;
+    letter-spacing: -0.015em;
   }
 
   body {
@@ -26,25 +52,42 @@
     color: var(--text-primary);
     font-family: var(--font-body), sans-serif;
     overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(195, 83, 44, 0.05), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 60%, rgba(184, 111, 27, 0.04), transparent 60%),
+      radial-gradient(ellipse 50% 50% at 0% 100%, rgba(82, 102, 56, 0.04), transparent 60%);
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
   }
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar with Warm Cream / Ochre styling */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #1F1C19;
+  background: #FAF7F2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3B342E;
+  background: #EADBCA;
   border-radius: 4px;
+  border: 1px solid rgba(184, 111, 27, 0.15);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4A373;
+  background: #C3532C;
 }
 
-/* Utility to hide scrollbars for horizontal carousels */
+/* Utility to hide scrollbars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -53,34 +96,162 @@
   scrollbar-width: none;
 }
 
-/* Glassmorphism classes */
-.glass-panel {
-  background: rgba(42, 37, 33, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 163, 115, 0.2);
+/* Warm Italian Glassmorphism & Surface Panels */
+.trattoria-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(184, 111, 27, 0.16);
+  box-shadow: 0 12px 36px -10px rgba(74, 44, 23, 0.07);
 }
 
-.glass-card {
-  background: rgba(51, 46, 40, 0.75);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.trattoria-card {
+  background: #FFFFFF;
+  border: 1px solid #EADBCA;
+  box-shadow: 0 4px 18px -4px rgba(74, 44, 23, 0.06);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 0, 0);
 }
 
-.glass-card:hover {
-  border-color: rgba(212, 163, 115, 0.45);
-  box-shadow: 0 10px 30px -10px rgba(212, 163, 115, 0.25);
+.trattoria-card:hover {
+  border-color: rgba(195, 83, 44, 0.38);
+  box-shadow: 0 16px 36px -10px rgba(195, 83, 44, 0.15), 0 0 20px -5px rgba(184, 111, 27, 0.08);
+  transform: translate3d(0, -4px, 0);
 }
 
-/* Gradient accents */
-.text-gradient-gold {
-  background: linear-gradient(135deg, #FAEDCD 0%, #D4A373 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Warm rim highlight on premium elements */
+.gold-rim {
+  border: 1px solid rgba(184, 111, 27, 0.28);
+  box-shadow: inset 0 1px 1px rgba(253, 244, 231, 0.6), 0 4px 16px -4px rgba(195, 83, 44, 0.12);
 }
 
-.text-gradient-warm {
-  background: linear-gradient(135deg, #F4A261 0%, #E76F51 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Shimmer CTA Button with terracotta & caramel glow */
+.btn-gold-shimmer {
+  background: linear-gradient(135deg, #C3532C 0%, #B84B24 50%, #A63F1B 100%);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -4px rgba(195, 83, 44, 0.32);
+}
+
+.btn-gold-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  transform: rotate(30deg) translateX(-100%);
+  transition: transform 0.75s ease-in-out;
+}
+
+.btn-gold-shimmer:hover::after {
+  transform: rotate(30deg) translateX(100%);
+}
+
+.btn-gold-shimmer:hover {
+  background: linear-gradient(135deg, #D4623B 0%, #C3532C 50%, #B84B24 100%);
+  box-shadow: 0 12px 28px -4px rgba(195, 83, 44, 0.45);
+}
+
+/* Steam Animation for Hot Drinks & Fresh Pastries */
+@keyframes steamRise {
+  0% {
+    opacity: 0.1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translate3d(0, -8px, 0) scale(1.15, 1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0) scale(1.3, 1.4);
+  }
+}
+
+.animate-steam {
+  animation: steamRise 3s infinite ease-out;
+  will-change: transform, opacity;
+}
+
+/* Warm pulsing aroma halo */
+@keyframes warmPulse {
+  0%, 100% {
+    opacity: 0.15;
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+}
+
+.animate-warm-pulse {
+  animation: warmPulse 4s infinite ease-in-out;
+  will-change: transform, opacity;
+}
+
+/* Hardware-Accelerated Aroma Aura Animations (0% JS overhead) */
+@keyframes auraHaloBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+@keyframes auraWaveFloat1 {
+  0%, 100% {
+    transform: translate3d(0, 2px, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+    opacity: 0.7;
+  }
+}
+
+@keyframes auraWaveFloat2 {
+  0%, 100% {
+    transform: translate3d(0, 1px, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+    opacity: 0.6;
+  }
+}
+
+.animate-aura-halo-coffee {
+  animation: auraHaloBreathe 4.5s ease-in-out infinite;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+
+.animate-aura-halo-bakery {
+  animation: auraHaloBreathe 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+
+.animate-aura-wave-1 {
+  animation: auraWaveFloat1 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+
+.animate-aura-wave-2 {
+  animation: auraWaveFloat2 4.2s ease-in-out infinite 0.9s;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
 }

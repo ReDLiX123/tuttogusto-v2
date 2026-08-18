@@ -200,7 +200,7 @@ export const RecommendedCarousel: React.FC<RecommendedCarouselProps> = ({
         /* Mobile Touch-Optimized Scroll Container with Snapping */
         <div
           ref={scrollContainerRef}
-          className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory py-3 -mx-4 px-4 scroll-smooth"
+          className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory py-3 -mx-4 px-4"
         >
           {products.map((item) => (
             <motion.div

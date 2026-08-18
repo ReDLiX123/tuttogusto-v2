@@ -88,13 +88,12 @@ export const MenuClient: React.FC<MenuClientProps> = ({
   };
 
   const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 20, scale: 0.98 },
+    hidden: { opacity: 0, y: 15 },
     show: {
       opacity: 1,
       y: 0,
-      scale: 1,
       transition: {
-        duration: 0.4,
+        duration: 0.28,
         ease: 'easeOut',
       },
     },

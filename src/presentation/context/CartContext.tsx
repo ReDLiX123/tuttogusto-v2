@@ -196,7 +196,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-6 right-6 z-50 bg-white border border-[#EADBCA] text-[#261A12] px-5 py-3.5 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-3.5"
+            className="fixed bottom-6 right-6 z-50 bg-[#FFFFFF] border border-[#EADBCA] text-[#261A12] px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3.5"
           >
             <div className="p-2 bg-[#EFF4E8] rounded-xl text-[#526638]">
               <CheckCircle2 className="w-5 h-5" />

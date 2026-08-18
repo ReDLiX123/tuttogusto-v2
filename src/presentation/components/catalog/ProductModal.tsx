@@ -63,7 +63,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onC
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-20 p-2.5 bg-white/90 text-[#261A12] hover:text-[#C3532C] rounded-full backdrop-blur-sm border border-[#EADBCA] transition-colors shadow-md cursor-pointer"
+            className="absolute top-4 right-4 z-20 p-2.5 bg-[#FFFFFF] text-[#261A12] hover:text-[#C3532C] rounded-full border border-[#EADBCA] transition-colors shadow-md cursor-pointer"
             aria-label="Закрыть"
           >
             <X className="w-5 h-5" />

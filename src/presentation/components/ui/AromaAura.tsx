@@ -16,13 +16,13 @@ export const AromaAura: React.FC<AromaAuraProps> = React.memo(({ type, className
     >
       {/* 1. Primary Warm Breathing Halo in the top corner (Pure GPU CSS animation) */}
       <div
-        className={`absolute -top-6 -right-6 w-36 h-36 rounded-full blur-2xl pointer-events-none ${
+        className={`absolute -top-6 -right-6 w-36 h-36 rounded-full pointer-events-none ${
           isCoffee ? 'animate-aura-halo-coffee' : 'animate-aura-halo-bakery'
         }`}
         style={{
           background: isCoffee
-            ? 'radial-gradient(circle, rgba(184, 111, 27, 0.28) 0%, rgba(195, 83, 44, 0.16) 45%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(219, 106, 67, 0.26) 0%, rgba(184, 111, 27, 0.14) 50%, transparent 70%)',
+            ? 'radial-gradient(circle, rgba(184, 111, 27, 0.32) 0%, rgba(195, 83, 44, 0.18) 35%, rgba(195, 83, 44, 0) 70%)'
+            : 'radial-gradient(circle, rgba(219, 106, 67, 0.30) 0%, rgba(184, 111, 27, 0.16) 35%, rgba(184, 111, 27, 0) 70%)',
         }}
       />
 

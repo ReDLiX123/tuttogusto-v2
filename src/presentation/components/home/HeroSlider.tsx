@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useScroll, type Variants } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, type Variants } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, Award, Coffee } from 'lucide-react';
 import { getImageUrl } from '@/presentation/utils/imageUtils';
 
@@ -248,13 +248,6 @@ export const HeroSlider: React.FC = () => {
   const imgParallaxX = useTransform(springX, [-0.5, 0.5], [-10, 10]);
   const imgParallaxY = useTransform(springY, [-0.5, 0.5], [-6, 6]);
 
-  // Scroll-linked parallax
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end start'],
-  });
-  const scrollParallaxY = useTransform(scrollYProgress, [0, 1], [0, 30]);
-
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isTouchDeviceRef.current || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
@@ -368,7 +361,6 @@ export const HeroSlider: React.FC = () => {
             style={{
               x: imgParallaxX,
               y: imgParallaxY,
-              translateY: scrollParallaxY,
               transformOrigin: SLIDES[current].transformOrigin,
             }}
             className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
@@ -396,7 +388,7 @@ export const HeroSlider: React.FC = () => {
               initial={{ y: 14, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2 bg-white/92 border border-[#526638]/30 text-[#526638] text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full w-fit backdrop-blur-md shadow-sm will-change-transform"
+              className="inline-flex items-center gap-2 bg-[#FFFFFF] border border-[#526638]/30 text-[#526638] text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full w-fit shadow-sm will-change-transform"
             >
               <Award className="w-3.5 h-3.5 text-[#C3532C] shrink-0" />
               <span className="line-clamp-1">{SLIDES[current].subtitle}</span>
@@ -437,7 +429,7 @@ export const HeroSlider: React.FC = () => {
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:translate-x-1 transition-transform" />
               </Link>
 
-              <div className="hidden sm:flex items-center gap-2 text-xs text-[#5A4537] font-medium bg-white/90 px-4 py-2 rounded-full border border-[#EADBCA] shadow-sm backdrop-blur-sm">
+              <div className="hidden sm:flex items-center gap-2 text-xs text-[#5A4537] font-medium bg-[#FFFFFF] px-4 py-2 rounded-full border border-[#EADBCA] shadow-sm">
                 <Coffee className="w-4 h-4 text-[#B86F1B]" />
                 <span>100% Specialty Arabica</span>
               </div>
@@ -449,21 +441,21 @@ export const HeroSlider: React.FC = () => {
       {/* Navigation Arrows */}
       <button
         onClick={handleManualPrev}
-        className="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 z-25 p-3.5 bg-white/90 hover:bg-[#C3532C] text-[#261A12] hover:text-white rounded-full backdrop-blur-md border border-[#EADBCA] transition-all hover:scale-110 active:scale-95 shadow-lg select-none cursor-pointer"
+        className="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 z-25 p-3.5 bg-[#FFFFFF] hover:bg-[#C3532C] text-[#261A12] hover:text-white rounded-full border border-[#EADBCA] transition-all hover:scale-110 active:scale-95 shadow-lg select-none cursor-pointer"
         aria-label="Предыдущий слайд"
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
       <button
         onClick={handleManualNext}
-        className="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 z-25 p-3.5 bg-white/90 hover:bg-[#C3532C] text-[#261A12] hover:text-white rounded-full backdrop-blur-md border border-[#EADBCA] transition-all hover:scale-110 active:scale-95 shadow-lg select-none cursor-pointer"
+        className="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 z-25 p-3.5 bg-[#FFFFFF] hover:bg-[#C3532C] text-[#261A12] hover:text-white rounded-full border border-[#EADBCA] transition-all hover:scale-110 active:scale-95 shadow-lg select-none cursor-pointer"
         aria-label="Следующий слайд"
       >
         <ChevronRight className="w-5 h-5" />
       </button>
 
       {/* Cup-filling Autoplay Progress Indicators Bar */}
-      <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-25 flex items-center gap-1.5 sm:gap-3 bg-white/90 backdrop-blur-md px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-[#EADBCA] shadow-lg">
+      <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-25 flex items-center gap-1.5 sm:gap-3 bg-[#FFFFFF] px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-[#EADBCA] shadow-lg">
         {SLIDES.map((_, idx) => (
           <CupIndicator
             key={idx}

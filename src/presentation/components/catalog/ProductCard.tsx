@@ -112,7 +112,7 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none" />
 
             {/* Badge */}
-            <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-[#261A12] text-[11px] font-bold px-3 py-1 rounded-full border border-[#EADBCA] flex items-center gap-1.5 shadow-sm">
+            <div className="absolute top-3 left-3 bg-[#FFFFFF] text-[#261A12] text-[11px] font-bold px-3 py-1 rounded-full border border-[#EADBCA] flex items-center gap-1.5 shadow-sm">
               {isHotDrink && <Coffee className="w-3 h-3 text-[#B86F1B]" />}
               {isBakery && <Croissant className="w-3 h-3 text-[#C3532C]" />}
               {!isHotDrink && !isBakery && <Flame className="w-3 h-3 text-[#526638]" />}
@@ -128,7 +128,7 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(
 
             {/* Quick View Hover Icon with Spring Reveal */}
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-              <span className="bg-white/95 text-[#261A12] text-xs font-bold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg border border-[#EADBCA] backdrop-blur-sm transform group-hover:scale-105 transition-transform duration-200">
+              <span className="bg-[#FFFFFF] text-[#261A12] text-xs font-bold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg border border-[#EADBCA] transform group-hover:scale-105 transition-transform duration-200">
                 <Eye className="w-3.5 h-3.5 text-[#C3532C]" /> Подробнее
               </span>
             </div>

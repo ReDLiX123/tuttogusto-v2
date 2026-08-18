@@ -49,25 +49,15 @@
 
   body {
     background-color: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: var(--font-body), sans-serif;
-    overflow-x: hidden;
-    position: relative;
-    min-height: 100vh;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
     background-image: 
       radial-gradient(ellipse 80% 50% at 50% -20%, rgba(195, 83, 44, 0.05), transparent 70%),
       radial-gradient(ellipse 60% 40% at 100% 60%, rgba(184, 111, 27, 0.04), transparent 60%),
       radial-gradient(ellipse 50% 50% at 0% 100%, rgba(82, 102, 56, 0.04), transparent 60%);
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
+    background-repeat: no-repeat;
+    color: var(--text-primary);
+    font-family: var(--font-body), sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
   }
 }
 
@@ -98,9 +88,7 @@
 
 /* Warm Italian Glassmorphism & Surface Panels */
 .trattoria-panel {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: #FFFFFF;
   border: 1px solid rgba(184, 111, 27, 0.16);
   box-shadow: 0 12px 36px -10px rgba(74, 44, 23, 0.07);
 }
@@ -109,8 +97,9 @@
   background: #FFFFFF;
   border: 1px solid #EADBCA;
   box-shadow: 0 4px 18px -4px rgba(74, 44, 23, 0.06);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  transform: translate3d(0, 0, 0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 420px;
 }
 
 .trattoria-card:hover {

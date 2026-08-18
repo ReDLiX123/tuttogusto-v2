@@ -75,7 +75,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${manrope.variable} ${playfair.variable} scroll-smooth`}>
+    <html lang="ru" className={`${manrope.variable} ${playfair.variable}`}>
       <body className="font-sans bg-[#FAF7F2] text-[#261A12] min-h-screen flex flex-col antialiased selection:bg-[#C3532C] selection:text-white">
         <SchemaOrg />
         <FlyToCartProvider>
